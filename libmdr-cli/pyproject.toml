@@ -4,13 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "libmdr-cli"
-version = "0.1.1"
+version = "0.1.2"
 description = "libmdr CLI Frontend"
 readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"
 license-files = ["LICENSE"]
-dependencies = ["libmdr==0.1.1", "libmdr-bt==0.1.1"]
+dependencies = ["libmdr==0.1.2", "libmdr-bt==0.1.2"]
 
 [project.urls]
 Source = "https://github.com/mos9527/libmdr-py"

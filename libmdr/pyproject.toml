@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "libmdr"
-version = "0.1.1"
+version = "0.1.2"
 description = "Python bindings for the mdr-shared C ABI"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -13,8 +13,8 @@ license-files = ["LICENSE"]
 
 [project.optional-dependencies]
 dev = []
-bt = ["libmdr-bt==0.1.1"]
-cli = ["libmdr-cli==0.1.1"]
+bt = ["libmdr-bt==0.1.2"]
+cli = ["libmdr-cli==0.1.2"]
 
 [project.urls]
 Source = "https://github.com/mos9527/libmdr-py"
