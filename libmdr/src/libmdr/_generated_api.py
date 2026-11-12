@@ -35,6 +35,7 @@ MDRFeature = c_uint32
 MDREvent = c_uint32
 MDRPacketDirection = c_uint32
 MDRText = c_uint32
+MDRValue = c_uint32
 MDRAudioCodec = c_uint32
 MDRBatteryPart = c_uint32
 MDRChargingState = c_uint32
@@ -109,7 +110,6 @@ class MDRBattery(Structure):
 
 MDRBattery._fields_ = [
     ("part", MDRBatteryPart),
-    ("present", MDRBoolean),
     ("level_percent", c_uint32),
     ("update_threshold_percent", c_uint32),
     ("charging", MDRChargingState),
@@ -231,6 +231,8 @@ MDRGeneralSettingInfo._fields_ = [
     ("index", c_uint32),
     ("type", MDRGeneralSettingType),
     ("writable", MDRBoolean),
+    ("option_count", c_uint32),
+    ("text_is_key", MDRBoolean),
 ]
 
 class MDRGeneralSetting(Structure):
@@ -239,6 +241,7 @@ class MDRGeneralSetting(Structure):
 MDRGeneralSetting._fields_ = [
     ("index", c_uint32),
     ("boolean_value", MDRBoolean),
+    ("list_value", c_uint32),
 ]
 
 class MDRAssignableControl(Structure):
@@ -336,6 +339,8 @@ def bind(lib: object) -> None:
     lib.mdrHeadphonesGetFeature.restype = MDRResult
     lib.mdrHeadphonesGetText.argtypes = [c_void_p, MDRText, c_uint32, c_char_p, POINTER(c_uint32)]
     lib.mdrHeadphonesGetText.restype = MDRResult
+    lib.mdrHeadphonesGetValue.argtypes = [c_void_p, MDRValue, c_uint32, POINTER(c_int32)]
+    lib.mdrHeadphonesGetValue.restype = MDRResult
     lib.mdrHeadphonesGetModel.argtypes = [c_void_p, POINTER(MDRModel)]
     lib.mdrHeadphonesGetModel.restype = MDRResult
     lib.mdrHeadphonesGetBatteries.argtypes = [c_void_p, POINTER(MDRBattery), POINTER(c_uint32)]

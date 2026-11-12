@@ -44,7 +44,7 @@ _SUBMODULE_DIR = _PY_ROOT / "cpp"
 # overridden by .gitmodules when present. Upstream has no releases yet, so the
 # sources are pinned to a commit matching the generated bindings.
 _SOURCE_URL = "https://github.com/mos9527/SonyHeadphonesClient.git"
-_SOURCE_COMMIT = "2edf09098db27642c89e533bf86c0a6b162f6ad4"
+_SOURCE_COMMIT = "3c8f3330c85d45c29e7b76f718082a8d4fe402f1"
 
 # CMake target -> on-disk base name (OUTPUT_NAME set in the C++ CMakeLists).
 _TARGET_BASENAMES = {

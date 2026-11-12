@@ -222,6 +222,19 @@ class Headphones:
         result.check(lib.mdrHeadphonesGetText(self.handle, text_id, index, buf, byref(size)))
         return buf.value.decode("utf-8", errors="replace")
 
+    def get_value(self, value_id: int, index: int = 0) -> int:
+        """Read a device value selected by ``constants.VALUE_*``.
+
+        ``index`` selects an option, band count, or band for indexed keys.
+        Raises :class:`result.MDRError` if initialization is incomplete, the
+        feature is unsupported, or the key/index is invalid.
+        """
+        value = c_int32()
+        result.check(
+            _dll.lib().mdrHeadphonesGetValue(self.handle, value_id, index, byref(value))
+        )
+        return int(value.value)
+
     def get_model(self) -> _api.MDRModel:
         model = _api.MDRModel()
         result.check(_dll.lib().mdrHeadphonesGetModel(self.handle, byref(model)))
@@ -469,10 +482,20 @@ class Headphones:
         return value
 
     def set_general_setting(self, index: int, enabled: bool) -> None:
+        """Stage a boolean general setting; apply it with :meth:`request_commit`."""
         value = _api.MDRGeneralSetting(
             index=index,
             boolean_value=constants.TRUE if enabled else constants.FALSE,
         )
+        result.check(_dll.lib().mdrHeadphonesSetGeneralSetting(self.handle, byref(value)))
+
+    def set_general_setting_option(self, index: int, option: int) -> None:
+        """Stage an option index for a ``GENERAL_SETTING_LIST`` setting.
+
+        ``option`` must be less than the setting's ``option_count`` from
+        :meth:`get_general_setting_info`. Apply with :meth:`request_commit`.
+        """
+        value = _api.MDRGeneralSetting(index=index, list_value=option)
         result.check(_dll.lib().mdrHeadphonesSetGeneralSetting(self.handle, byref(value)))
 
     def general_setting_subject(self, index: int) -> str:
@@ -480,6 +503,27 @@ class Headphones:
 
     def general_setting_summary(self, index: int) -> str:
         return self.get_text(constants.TEXT_GENERAL_SETTING_SUMMARY, index)
+
+    def general_setting_option_subject(self, index: int, option: int) -> str:
+        return self.get_text(
+            constants.TEXT_GENERAL_SETTING_OPTION_SUBJECT,
+            constants.GENERAL_SETTING_OPTION_INDEX(index, option),
+        )
+
+    def general_setting_option_summary(self, index: int, option: int) -> str:
+        return self.get_text(
+            constants.TEXT_GENERAL_SETTING_OPTION_SUMMARY,
+            constants.GENERAL_SETTING_OPTION_INDEX(index, option),
+        )
+
+    def general_setting_option_text_is_key(self, index: int, option: int) -> bool:
+        """Whether this option's texts need localization (independent of the setting)."""
+        return bool(
+            self.get_value(
+                constants.VALUE_GENERAL_SETTING_OPTION_TEXT_IS_KEY,
+                constants.GENERAL_SETTING_OPTION_INDEX(index, option),
+            )
+        )
 
     def equalizer_preset_name(self, index: int) -> str:
         """Name of the preset at ``index`` in :meth:`get_equalizer_presets`."""
