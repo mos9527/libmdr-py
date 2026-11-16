@@ -1271,10 +1271,13 @@ def cmd_context(name: str, ctx: Context, verb: str, pairs: list[str], opts: Opti
         raise UsageError(f"'{name} {verb}' takes no key=value")
 
     with connect(opts, ctx.init) as (hp, proto):
-        if ctx.feature:
+        probe_wearing = ctx.feature == C.FEATURE_WEARING_STATUS
+        if ctx.feature and not probe_wearing:
             require(hp, ctx.feature)
         if ctx.sync:
             refresh(hp, ctx.sync, opts.timeout, proto)
+        if probe_wearing:
+            require(hp, ctx.feature)
         if verb == "show":
             emit(ctx.read(hp, proto, CURRENT), opts)
         elif verb == "set":
